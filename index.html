@@ -703,8 +703,8 @@ input[type=range]{width:100%;accent-color:var(--navy-2);margin:10px 0 8px;}
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 8px;
-  min-height: 42px;
+  gap: 10px;
+  min-height: 60px;
   margin-left: 5px;
   padding: 2px 4px 2px 13px;
   border-left: 1px solid rgba(239,176,23,.24);
@@ -725,12 +725,12 @@ input[type=range]{width:100%;accent-color:var(--navy-2);margin:10px 0 8px;}
 }
 .AETHRIXOS-signature__mark {
   display: block;
-  width: 39px;
-  height: 39px;
-  flex: 0 0 39px;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
   object-fit: contain;
-  opacity: .83;
-  filter: drop-shadow(0 0 7px rgba(239,176,23,.14));
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(239,176,23,.22));
   transition: opacity .4s var(--motion-premium),
               transform .65s var(--motion-premium),
               filter .4s var(--motion-premium);
@@ -747,14 +747,14 @@ input[type=range]{width:100%;accent-color:var(--navy-2);margin:10px 0 8px;}
 }
 .AETHRIXOS-signature__powered {
   color: var(--ink-3);
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 800;
   letter-spacing: .19em;
 }
 .AETHRIXOS-signature__name {
   color: var(--gold-deep);
   font-family: 'Outfit', sans-serif;
-  font-size: 10.5px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .18em;
   text-shadow: 0 0 12px rgba(239,176,23,.12);
@@ -774,8 +774,8 @@ input[type=range]{width:100%;accent-color:var(--navy-2);margin:10px 0 8px;}
 }
 @media (max-width: 1420px) {
   .dock .hint { max-width: 35ch; line-height: 1.35; }
-  .AETHRIXOS-signature { gap: 6px; padding-left: 10px; }
-  .AETHRIXOS-signature__mark { width: 34px; height: 34px; flex-basis: 34px; }
+  .AETHRIXOS-signature { gap: 8px; padding-left: 10px; min-height: 54px; }
+  .AETHRIXOS-signature__mark { width: 50px; height: 50px; flex-basis: 50px; }
 }
 @media (max-width: 1180px) {
   .AETHRIXOS-signature { margin-left: auto; }
@@ -783,7 +783,7 @@ input[type=range]{width:100%;accent-color:var(--navy-2);margin:10px 0 8px;}
 }
 @media (max-width: 560px) {
   .AETHRIXOS-signature { flex-basis: 100%; margin: 6px 0 0; padding: 6px 0 0; border-left: 0; border-top: 1px solid rgba(239,176,23,.2); }
-  .AETHRIXOS-signature__mark { width: 38px; height: 38px; flex-basis: 38px; }
+  .AETHRIXOS-signature__mark { width: 46px; height: 46px; flex-basis: 46px; }
   .dock .hint { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
