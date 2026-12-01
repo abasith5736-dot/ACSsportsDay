@@ -795,7 +795,7 @@ input[type=range]{width:100%;accent-color:var(--navy-2);margin:10px 0 8px;}
    7. SCORING SETTINGS     operator-defined points
    8. PHOTO UPLOADER       drag-drop, downscale, reposition, zoom
    9. RESULT ENTRY         per-competition results + winner photos
-  10. VICTORY MOMENT       60-second enforced ceremony, survives refresh
+  10. VICTORY MOMENT       30-second enforced ceremony, survives refresh
   11. BOOT                 restore state, tick clocks, shortcuts
    ============================================================ */
 
@@ -1135,7 +1135,7 @@ const Dashboard = {
         <span class="eyebrow">Control</span>
         ${latest?`<button class="btn" id="btnReplay2">${ICON.play}Replay ceremony</button>`:''}
         <div class="spacer"></div>
-        <span class="hint">Ceremony holds a full 60 seconds · live competitions keep running behind it</span>
+        <span class="hint">Ceremony holds a full 30 seconds · live competitions keep running behind it</span>
         <div class="AETHRIXOS-signature" aria-label="AethrixOS">
           <img class="AETHRIXOS-signature__mark" src="${AETHRIXOS_MARK}" alt="AethrixOS geometric logo">
           <div class="AETHRIXOS-signature__copy">
@@ -1821,7 +1821,7 @@ const ResultEntry = {
           </div>`).join('')}
       </div>
       <div class="mfoot">
-        <span class="hint" style="font-size:11px;color:var(--ink-3)">Publishing runs the 60-second ceremony. Other live competitions keep running.</span>
+        <span class="hint" style="font-size:11px;color:var(--ink-3)">Publishing runs the 30-second ceremony. Other live competitions keep running.</span>
         <div class="spacer"></div>
         <button class="btn" data-x="close">Cancel</button>
         <button class="btn" data-x="preview">${ICON.play}Preview</button>
@@ -1866,9 +1866,9 @@ const ResultEntry = {
 };
 
 /* ============================================================
-   10. VICTORY MOMENT — 60 seconds enforced by the real clock
+   10. VICTORY MOMENT — 30 seconds enforced by the real clock
    ============================================================ */
-const MIN_SECONDS = 60;
+const MIN_SECONDS = 30;
 const VictoryMoment = {
   st:null,
   play(result, opts={}){
@@ -1981,7 +1981,7 @@ const VictoryMoment = {
     const r=Store.result(v.resultId);
     if(!r){ Store.state.vm=null; Store.save(); return; }
     if((Date.now()-v.startedAt)/1000 >= (v.holdUntil||MIN_SECONDS) && !v.held){ Store.state.vm=null; Store.save(); return; }
-    this.play(r,{resumeFrom:v.startedAt, holdUntil:v.holdUntil, held:v.held});
+    this.play(r,{resumeFrom:v.startedAt, holdUntil:v.holdUntil===60?MIN_SECONDS:v.holdUntil, held:v.held});
   }
 };
 
